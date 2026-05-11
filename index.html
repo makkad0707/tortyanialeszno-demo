@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Torty Ania Leszno | Torty Artystyczne i Desery Premium</title>
+    <style>
+        /* Stylistyka: Glamour, Elegancja, Ślubny / Boho Vibe */
+        :root {
+            --bg-color: #fffbfb; /* Śmietankowa, bardzo ciepła biel */
+            --text-main: #4a3f35; /* Bardzo ciemny, ciepły brąz zamiast agresywnej czerni */
+            --primary: #d4af37; /* Złoty akcent */
+            --secondary: #f4e1e1; /* Pudrowy róż (tła, detale) */
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; background-color: var(--bg-color); color: var(--text-main); line-height: 1.7; overflow-x: hidden; }
+        h1, h2, h3, h4, .logo { font-family: 'Georgia', 'Playfair Display', serif; font-weight: normal; } /* Szeryfowe nagłówki */
+        
+        html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+        /* Nawigacja */
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 15px 5vw; background: rgba(255, 255, 255, 0.95); position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 15px rgba(0,0,0,0.03); backdrop-filter: blur(10px); }
+        .logo { font-size: 26px; font-weight: bold; color: var(--text-main); display: flex; align-items: center; gap: 10px; letter-spacing: 1px; }
+        .logo span { color: var(--primary); font-style: italic; }
+        
+        nav ul { display: flex; list-style: none; gap: 30px; align-items: center; }
+        nav ul li a { text-decoration: none; color: var(--text-main); font-size: 14px; text-transform: uppercase; letter-spacing: 1px; transition: color 0.3s; }
+        nav ul li a:hover { color: var(--primary); }
+
+        .hamburger { display: none; flex-direction: column; gap: 6px; cursor: pointer; z-index: 101; }
+        .hamburger span { width: 30px; height: 2px; background-color: var(--text-main); transition: 0.3s; }
+        .mobile-only { display: none; }
+
+        /* Przyciski */
+        .btn { display: inline-block; padding: 14px 35px; background-color: var(--text-main); color: var(--white) !important; text-decoration: none; font-size: 13px; text-transform: uppercase; letter-spacing: 2px; transition: 0.3s; border: 1px solid var(--text-main); }
+        .btn:hover { background-color: var(--primary); border-color: var(--primary); transform: translateY(-2px); }
+        .btn-outline { background-color: transparent; color: var(--text-main) !important; border: 1px solid var(--text-main); }
+        .btn-outline:hover { background-color: var(--text-main); color: var(--white) !important; }
+
+        /* Hero */
+        .hero { 
+            height: 85vh; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.7)), 
+                        url('https://images.unsplash.com/photo-1535254973040-607b474cb50d?q=80&w=2000') center/cover; 
+        }
+        .hero-content { max-width: 800px; padding: 40px; background: rgba(255,255,255,0.85); border-radius: 4px; box-shadow: var(--shadow); backdrop-filter: blur(5px); }
+        .hero-content h1 { font-size: 50px; color: var(--text-main); margin-bottom: 20px; line-height: 1.2; }
+        .hero-content h1 span { color: var(--primary); font-style: italic; }
+        .hero-content p { font-size: 18px; color: #666; margin-bottom: 30px; }
+
+        /* Sekcje */
+        section { padding: 90px 5vw; max-width: 1200px; margin: 0 auto; }
+        h2 { font-size: 38px; text-align: center; margin-bottom: 20px; color: var(--text-main); }
+        .section-subtitle { text-align: center; color: #777; margin-bottom: 60px; font-size: 16px; max-width: 600px; margin-left: auto; margin-right: auto; }
+
+        /* Zasady Pracowni (Boxy) */
+        .rules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .rule-card { background: var(--white); padding: 40px 30px; border-radius: 4px; box-shadow: var(--shadow); text-align: center; border-top: 3px solid var(--secondary); transition: 0.3s; }
+        .rule-card:hover { border-top-color: var(--primary); transform: translateY(-5px); }
+        .rule-card h4 { font-size: 22px; margin-bottom: 15px; color: var(--primary); }
+        .rule-card p { font-size: 15px; color: #666; }
+
+        /* Galeria 9 Zdjęć */
+        .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+        .gallery-item { width: 100%; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 4px; position: relative; cursor: pointer; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .gallery-item:hover img { transform: scale(1.1); }
+        .gallery-overlay { position: absolute; inset: 0; background: rgba(212, 175, 55, 0.2); opacity: 0; transition: 0.3s; pointer-events: none; }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+        /* Opinie */
+        .reviews-section { background-color: var(--secondary); padding: 80px 5vw; margin-top: 40px; }
+        .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; max-width: 1000px; margin: 0 auto; }
+        .review-card { background: var(--white); padding: 40px; border-radius: 4px; box-shadow: var(--shadow); position: relative; }
+        .stars { color: var(--primary); font-size: 18px; margin-bottom: 15px; letter-spacing: 2px; }
+        .review-text { font-style: italic; color: #555; margin-bottom: 20px; font-size: 15px; line-height: 1.8; }
+        .review-author { font-weight: bold; text-transform: uppercase; font-size: 13px; letter-spacing: 1px; }
+
+        /* Stopka i Social Media */
+        .social-links { display: flex; justify-content: center; gap: 20px; margin-bottom: 40px; }
+        .social-btn { display: flex; align-items: center; justify-content: center; width: 50px; height: 50px; border-radius: 50%; background: var(--text-main); color: var(--white); text-decoration: none; transition: 0.3s; }
+        .social-btn:hover { background: var(--primary); transform: translateY(-3px); }
+        .social-btn svg { width: 22px; height: 22px; fill: white; }
+
+        footer { background: var(--white); padding: 80px 5vw 40px; border-top: 1px solid #eee; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; max-width: 1200px; margin: 0 auto; text-align: center; }
+        .footer-col h4 { font-size: 20px; margin-bottom: 20px; color: var(--primary); }
+        .footer-col p { color: #666; margin-bottom: 10px; font-size: 15px; }
+        .footer-bottom { text-align: center; margin-top: 50px; padding-top: 20px; border-top: 1px solid #eee; font-size: 13px; color: #999; }
+
+        /* Wersja Mobilna */
+        @media (max-width: 768px) {
+            .hamburger { display: flex; }
+            nav ul { position: fixed; top: 0; right: -100%; width: 100%; height: 100vh; background: var(--bg-color); flex-direction: column; justify-content: center; transition: 0.4s ease; gap: 25px; }
+            nav ul.active { right: 0; }
+            .mobile-only { display: block; }
+            
+            .hero-content h1 { font-size: 36px; }
+            .hero-content { padding: 30px 20px; margin: 0 20px; }
+            
+            /* Galeria na telefonie na 2 kolumny (żeby zdjęcia nie były za malutkie) */
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Torty Ania <span>Leszno</span></div>
+        <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+        <ul id="navMenu">
+            <li><a href="#zasady" onclick="toggleMenu()">Zasady Pracowni</a></li>
+            <li><a href="#galeria" onclick="toggleMenu()">Realizacje</a></li>
+            <li><a href="#opinie" onclick="toggleMenu()">Opinie</a></li>
+            <li><a href="#kontakt" onclick="toggleMenu()">Kontakt</a></li>
+            <li class="mobile-only"><a href="tel:511511159" class="btn">Zadzwoń: 511 511 159</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Artystyczne Torty <br><span>& Desery Premium</span></h1>
+            <p>10 lat doświadczenia w tworzeniu słodkich dzieł sztuki na Twoje wyjątkowe okazje.</p>
+            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                <a href="#galeria" class="btn">Zobacz moje prace</a>
+                <a href="#kontakt" class="btn btn-outline">Skontaktuj się</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="zasady">
+        <h2>Ważne <span>informacje</span></h2>
+        <p class="section-subtitle">Zależy mi na najwyższej jakości usług, dlatego proszę o zapoznanie się z zasadami mojej pracowni cukierniczej przed złożeniem zamówienia.</p>
+        
+        <div class="rules-grid">
+            <div class="rule-card">
+                <h4>Własny styl</h4>
+                <p>Nadesłane przez Państwa zdjęcia traktuję wyłącznie jako inspirację. Nie jestem w stanie, i nie podejmuję się, wykonywania kopii cudzych tortów 1:1.</p>
+            </div>
+            <div class="rule-card">
+                <h4>Czas realizacji</h4>
+                <p>Bardzo proszę o informację zwrotną potwierdzającą zamówienie co najmniej 5 dni przed planowanym terminem odbioru tortu.</p>
+            </div>
+            <div class="rule-card">
+                <h4>Cennik i zadatek</h4>
+                <p>Podane ceny wynikają z legalnej działalności, indywidualnej obsługi i personalizacji. Potwierdzeniem zamówienia jest wpłata zadatku.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="galeria">
+        <h2>Słodkie <span>realizacje</span></h2>
+        <p class="section-subtitle">Każdy tort to unikalny projekt dopasowany do wizji klienta i smaku.</p>
+        
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://scontent-waw2-1.xx.fbcdn.net/v/t51.82787-15/687730904_18101992625062896_8284658635693380908_n.webp?stp=dst-jpg_tt6&_nc_cat=104&ccb=1-7&_nc_sid=13d280&_nc_ohc=0L5H-tPfyU8Q7kNvwHS3PCN&_nc_oc=AdqkmrYxLIcLvZsgh681W30q9Vw_X0V_kpbl-3zI0PTcbeja6exLfnRLYSFTZcAMazs&_nc_zt=23&_nc_ht=scontent-waw2-1.xx&_nc_gid=L9AMQSbuzWYL2JbUxcjh3w&_nc_ss=7b2a8&oh=00_Af6EPtu82uN7x7-mVH4KlL-dxwSFvgGlwJLV1peNK7iCBg&oe=6A07ABF3" alt="Tort artystyczny">
+                <div class="gallery-overlay"></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://scontent-waw2-1.xx.fbcdn.net/v/t51.82787-15/688782699_18101820764062896_7848984771803520578_n.webp?stp=dst-jpg_tt6&_nc_cat=109&ccb=1-7&_nc_sid=13d280&_nc_ohc=MVGfAmDn9OEQ7kNvwH-cjgo&_nc_oc=AdpmYMahmttnPW1UDt4WosppQdm1jwwNX2WFNyP-qeKgWwjXQmQ1190IhCUj2gWhUkM&_nc_zt=23&_nc_ht=scontent-waw2-1.xx&_nc_gid=6r97fzQEpPT3KS-_rzl41g&_nc_ss=7b2a8&oh=00_Af4Lhe2LI_hf-9oPBS2rkaAZKn0_E19Cw-kMt1XpHHRpSA&oe=6A07ACAC" alt="Tort artystyczny">
+                <div class="gallery-overlay"></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://scontent-waw2-1.xx.fbcdn.net/v/t51.82787-15/685306040_18101212709062896_4181196310187261636_n.webp?stp=dst-jpg_tt6&_nc_cat=104&ccb=1-7&_nc_sid=13d280&_nc_ohc=uTa1wSGbYhwQ7kNvwEgIXPF&_nc_oc=Adoijie6g7cfOjBm0EjJL1f4NFA2oqueu0g_DeZFVqv-YCLQiiGifHejgTTGbpbZFrk&_nc_zt=23&_nc_ht=scontent-waw2-1.xx&_nc_gid=pHa2ssemt9Ls78-BMKQX3Q&_nc_ss=7b2a8&oh=00_Af5aJrizyAw9gC3pbCOSiOlOoEuFEAPG3rR9qb-IWkUtPg&oe=6A07B23D" alt="Tort artystyczny">
+                <div class="gallery-overlay"></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://scontent-waw2-2.xx.fbcdn.net/v/t51.82787-15/670566775_18099590930062896_1143838536281754971_n.webp?stp=dst-jpg_tt6&_nc_cat=100&ccb=1-7&_nc_sid=13d280&_nc_ohc=G5m7LEFkWZ0Q7kNvwFfmhx6&_nc_oc=AdpGy5tuUttCjZklOvwaIM815eydnOxeQv9sUs-JxZJ373--535_yIEuhPmiyZDEvDE&_nc_zt=23&_nc_ht=scontent-waw2-2.xx&_nc_gid=WReD3ZYT_tMgKq5d-B7N8w&_nc_ss=7b2a8&oh=00_Af6CdJThVtkkdxpV5KjI-2t5dCkznsIfrB2Qmbia96xzmQ&oe=6A07BC70" alt="Tort artystyczny">
+                <div class="gallery-overlay"></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://scontent-waw2-1.xx.fbcdn.net/v/t51.82787-15/662235186_18097632953062896_5559717773250233041_n.webp?stp=dst-jpg_tt6&_nc_cat=109&ccb=1-7&_nc_sid=13d280&_nc_ohc=YrJHMc7uXI0Q7kNvwGOcR6J&_nc_oc=AdrfOf2YPVoMTcbJCff7McI8-Bksl6fedJNtz6CWHJqnQF2AuE21ygL-08lo4K_Bshk&_nc_zt=23&_nc_ht=scontent-waw2-1.xx&_nc_gid=2faiRMka1dWvbJ96rFr3YA&_nc_ss=7b2a8&oh=00_Af5s10wxoiwPQ9yyde58VMrG3G7Nc36jhSXOPFj5wHRYlg&oe=6A07B3E0" alt="Tort artystyczny">
+                <div class="gallery-overlay"></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://scontent-waw2-1.xx.fbcdn.net/v/t51.82787-15/655168291_18096964490062896_665242627662541854_n.webp?stp=dst-jpg_tt6&_nc_cat=108&ccb=1-7&_nc_sid=13d280&_nc_ohc=bAM8GBn4LC0Q7kNvwEnYk90&_nc_oc=AdppEGtBxLG4GJTpZlp4A4c5EYmyCkug5Q8Gj5ee1PfPktufrl-UEOctgTmgik0eYGg&_nc_zt=23&_nc_ht=scontent-waw2-1.xx&_nc_gid=2ofokI0tmyUdSRMzv-E4WA&_nc_ss=7b2a8&oh=00_Af7GNWcGBnrQX6KM0SZTSBzcZcAEY10fJjpFDro5hMIztw&oe=6A07D4B3" alt="Tort artystyczny">
+                <div class="gallery-overlay"></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://scontent-waw2-2.xx.fbcdn.net/v/t51.82787-15/649217795_18095401913062896_1695340638146197995_n.webp?stp=dst-jpg_tt6&_nc_cat=100&ccb=1-7&_nc_sid=13d280&_nc_ohc=_0Jttyk3BO4Q7kNvwFW6NLx&_nc_oc=AdoBvCUMKwsWVvFiEQaQuS-ANda_6h0qC0wAPUxK0FljSawXB1WRnS-Wm3a3zjHqp7Q&_nc_zt=23&_nc_ht=scontent-waw2-2.xx&_nc_gid=dKO-LsK50Sc4ydmPYk3MZQ&_nc_ss=7b2a8&oh=00_Af5nmxmpOyFCOf5oMpc2iElq-E6JpP9jtBUXyz-XuSUpdw&oe=6A07B1CA" alt="Tort artystyczny">
+                <div class="gallery-overlay"></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://scontent-waw2-1.xx.fbcdn.net/v/t51.82787-15/649222834_18095299241062896_5322176222671031731_n.webp?stp=dst-jpg_tt6&_nc_cat=109&ccb=1-7&_nc_sid=13d280&_nc_ohc=09-F4X4p1AUQ7kNvwHaRD_w&_nc_oc=Adp_oN5JMJ31DGVDgby0KD3GwOj5ec503MAoRCYHrGJ8fc9saKGKxNtRYSH8VxBKCbA&_nc_zt=23&_nc_ht=scontent-waw2-1.xx&_nc_gid=Zhxc-o09JzyHzpYg1SA3YQ&_nc_ss=7b2a8&oh=00_Af6EDxEml3kUw1ldDT76OexL20D4lhgaP9J8J1snsN8mcQ&oe=6A07D56A" alt="Tort artystyczny">
+                <div class="gallery-overlay"></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://scontent-waw2-2.xx.fbcdn.net/v/t51.82787-15/640900136_18094298942062896_5011706927128997915_n.webp?stp=dst-jpg_tt6&_nc_cat=101&ccb=1-7&_nc_sid=13d280&_nc_ohc=hnOSe5tfgGgQ7kNvwHl3jJR&_nc_oc=Adq9fAJxhFBw4yL1gsc22HWLVJw1__qug4T-y0Ju6DULW404spVgtABY4LNgDxRi3mw&_nc_zt=23&_nc_ht=scontent-waw2-2.xx&_nc_gid=b6KsmB2WsF3RIg8PNv65Xw&_nc_ss=7b2a8&oh=00_Af783NWhP1hHV3N_6XZ6yGGyqbkul4GwpkQ9ukm3fcK1Cw&oe=6A07AB70" alt="Tort artystyczny">
+                <div class="gallery-overlay"></div>
+            </div>
+        </div>
+    </section>
+
+    <div class="reviews-section" id="opinie">
+        <h2>Słowa od <span>klientów</span></h2>
+        <p class="section-subtitle">To dla mnie zaszczyt móc osładzać Wasze najważniejsze dni w życiu.</p>
+        
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"Serdecznie polecam - tort, który zamówiliśmy był bardzo smaczny, nie za słodki i wilgotny w środku. Wygląd miał obłędny, idealnie wpisał się w nasze oczekiwania. Kontakt był na bardzo wysokim poziomie... Jednym słowem - jesteśmy zachwyceni!"</p>
+                <div class="review-author">— Aleksandra Królczyk</div>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"Uwielbiam torty od Torty Ania Leszno. Najlepsza, sympatyczna, uśmiechnięta, pomysłowa! Świetna współpraca, wszystko dopięte na ostatni guzik, zawsze pięknie wykonane. Jaki smak nie wybierzemy, zawsze trafia w nasze gusta 🥰 Wygląd tortów - bajka 😍"</p>
+                <div class="review-author">— Kamila Drelicharz</div>
+            </div>
+        </div>
+    </div>
+
+    <footer id="kontakt">
+        <div class="social-links">
+            <a href="https://www.facebook.com/share/18eSLiFdEH/?mibextid=wwXIfr" target="_blank" class="social-btn" title="Facebook">
+                <svg viewBox="0 0 320 512"><path d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/torty_ania_leszno?igsh=OTh5MGdtY2pxdHRx" target="_blank" class="social-btn" title="Instagram">
+                <svg viewBox="0 0 448 512"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg>
+            </a>
+            <a href="https://www.tiktok.com/@tortyanialeszno?_r=1&_t=ZN-96H6Kfqzq4M" target="_blank" class="social-btn" title="TikTok">
+                <svg viewBox="0 0 448 512"><path d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"/></svg>
+            </a>
+        </div>
+
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Pracownia Cukiernicza</h4>
+                <p>Torty Ania Leszno</p>
+                <p>Torty artystyczne i desery premium na każdą okazję.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Adres i Kontakt</h4>
+                <p>📍 ul. Jagodowa 4, 64-100 Leszno</p>
+                <p>📞 <a href="tel:511511159" style="color: var(--text-main); font-weight: bold; text-decoration: none;">511 511 159</a></p>
+                <p>✉️ <a href="mailto:tortyanialeszno@wp.pl" style="color: var(--text-main); text-decoration: none;">tortyanialeszno@wp.pl</a></p>
+            </div>
+            <div class="footer-col">
+                <h4>Praca Pracowni</h4>
+                <p>Otwarte: wtorek - sobota (od 08:00 do 18:00)</p>
+                <p style="font-weight: bold; color: var(--primary);">Niedziela, Poniedziałek: Zamknięte</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Torty Ania Leszno. Projekt i wykonanie: [Twoje Imię/Nazwa]</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('navMenu').classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
